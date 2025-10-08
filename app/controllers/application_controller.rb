@@ -1,0 +1,10 @@
+class ApplicationController < ActionController::Base
+  # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
+  allow_browser versions: :modern
+end
+
+def L4
+cookies[:c] ||= 0 ←遅延初期化というテク。ぜひ覚えて欲しい。
+cookies[:c] = cookies[:c].to_i + 1
+render plain: cookies[:c]
+end
